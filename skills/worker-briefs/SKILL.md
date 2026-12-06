@@ -1,6 +1,6 @@
 ---
 name: worker-briefs
-description: Brief templates for dispatched workers, one per role (spec writer, spec reviewer, builder, code reviewer, security reviewer, fix worker). Use when writing the brief for any worker or reviewer.
+description: Brief templates for dispatched workers, one per role (spec writer, spec reviewer, builder, code reviewer, security reviewer, UI reviewer, UX reviewer, docs reviewer, fix worker). Use when writing the brief for any worker or reviewer.
 ---
 
 # Worker briefs
@@ -9,7 +9,7 @@ A worker knows only its brief. It has not seen the conversation, the owner's dec
 
 ## Steps
 
-1. Pick the role file: [spec-writer](spec-writer.md), [spec-reviewer](spec-reviewer.md), [builder](builder.md), [code-reviewer](code-reviewer.md), [security-reviewer](security-reviewer.md), [fix-worker](fix-worker.md). A re-review uses the reviewer file's "Re-review" section.
+1. Pick the role file: [spec-writer](spec-writer.md), [spec-reviewer](spec-reviewer.md), [builder](builder.md), [code-reviewer](code-reviewer.md), [security-reviewer](security-reviewer.md), [ui-reviewer](ui-reviewer.md), [ux-reviewer](ux-reviewer.md), [docs-reviewer](docs-reviewer.md), [fix-worker](fix-worker.md). Choose reviewers by what the change touches: code always; security for guards, secrets and workflows; UI and UX for screens and wording; docs for anything a later reader builds from. A re-review uses the reviewer file's "Re-review" section.
 2. Fill every `<<placeholder>>`. Delete a line whose placeholder has no value; never send a brief with one left in. Done when `grep -n '<<' brief.md` prints nothing.
 3. Add the lines from "Every brief" below.
 4. Save the brief to a file and start the worker with that file, the role's model and effort, and the item it belongs to.
@@ -32,4 +32,5 @@ A worker knows only its brief. It has not seen the conversation, the owner's dec
 - A worker that could not reproduce a problem says so; identical results across runs are weaker proof than a before and after.
 - A run that spanned a machine sleep, a rebase or a restart does not count; redo it.
 - Parallel workers that edit neighbouring lines of one file are told so, and which side rebases.
+- UI and UX reviewers judge pictures of the running app, taken by a separate short worker or the repo's screenshot command; a reviewer that only read the diff says so.
 - Findings are ranked blocker / should-fix / nit, each with file:line and a concrete fix; cap the nits.
